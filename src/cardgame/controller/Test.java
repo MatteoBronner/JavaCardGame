@@ -1,6 +1,7 @@
 package cardgame.controller;
 import cardgame.exception.OutOfCardsException;
 import cardgame.model.Deck;
+import cardgame.model.Hand;
 
 public class Test {
     public static void main(String[] args) {
@@ -32,5 +33,25 @@ public class Test {
         } catch (OutOfCardsException e) {
             System.out.print(e);
         }
+
+        Deck deck32 = new Deck(32);
+        System.out.println("\n");
+        deck32.printDeck();
+
+        deck32.shuffle();
+
+        Hand hand = new Hand();
+        try {
+            for (int i = 0; i < 5; i++) {
+                hand.addCard(deck32.draw());
+            }
+
+            System.out.println(hand.showCard(0));
+
+        } catch (OutOfCardsException e) {
+            System.out.println(e);
+        }
+
+        System.out.println(hand);
     }
 }

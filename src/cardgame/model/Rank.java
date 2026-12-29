@@ -31,6 +31,6 @@ public enum Rank {
             }
         }
 
-        return null;
+        throw new IllegalArgumentException("No rank with number " + i);
     }
 }

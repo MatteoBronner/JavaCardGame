@@ -15,6 +15,10 @@ public class Deck {
     }
 
     public Deck(int size) {
+        if (size <= 0) {
+            throw new IllegalArgumentException("Deck size must be strictly positive: " + size);
+        }
+
         this.maxSize = size;
         fillDeck();
     }
@@ -94,9 +98,13 @@ public class Deck {
     public int getMaxSize(){return this.maxSize;}
 
     
-    // Print the deck in columns of thirteen lines (four columns for a full deck)
+    // Print the deck with one column per suit, for standards sizes
     public void printDeck() {
         int rows = 13;
+
+        if (maxSize == 32) {
+            rows = 8;
+        }
 
         for (int row = 0; row < rows; row++) {
             for (int i = row; i < listOfCards.size(); i += rows) {
