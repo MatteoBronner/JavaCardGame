@@ -1,0 +1,24 @@
+# Commit message
+msg.txt
+
+# Compiled Java
+*.class
+*.jar
+hs_err_pid*.log
+
+# Build output
+bin/
+out/
+target/
+build/
+
+# VS Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
