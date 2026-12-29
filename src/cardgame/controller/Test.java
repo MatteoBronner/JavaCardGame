@@ -3,6 +3,7 @@ import cardgame.exception.OutOfCardsException;
 import cardgame.model.Deck;
 import cardgame.model.Hand;
 import cardgame.model.Player;
+import cardgame.model.WarGame;
 
 public class Test {
     public static void main(String[] args) {
@@ -64,5 +65,25 @@ public class Test {
 
         System.out.println(p1);
         System.out.println(p1.playerAndHand());
+
+        // War
+        System.out.println("\n#-------------------------------------------------------------#\n");
+        p1 = new Player("p1");
+        Player p2 = new Player("p2");
+
+        WarGame game = new WarGame(p1, p2);
+        Player[] players = game.getPlayers();
+
+        try {
+            game.deal(5);
+            System.out.println(players[0].playerAndHand() + "\n" + players[1].playerAndHand() + "\n");
+
+            for (int i = 5; i > 0; i--) {
+                game.playRound();
+                System.out.println(players[0].playerAndHand() + "\n" + players[1].playerAndHand() + "\n");
+            }
+        } catch (OutOfCardsException e) {
+            System.out.println(e);
+        }
     }
 }
