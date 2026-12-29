@@ -23,4 +23,14 @@ public enum Rank {
     public int getNumber() {
         return this.number;
     }
+
+    public static Rank getRankByNumber(int i) {
+        for(Rank rank: Rank.values()) {
+            if(rank.getNumber() == i) {
+                return rank;
+            }
+        }
+
+        return null;
+    }
 }
