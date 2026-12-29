@@ -54,7 +54,7 @@ public class WarGame {
     }
 
 
-    // Play one round: positive -> players[0] win | negative -> players[1] win | 0 -> tie (not implemented yet)
+    // Play one round: positive -> players[0] wins | negative -> players[1] wins | 0 -> draw (neither can continue a tie)
     public int playRound() throws OutOfCardsException {
         if (players[0].getHand().isEmpty() || players[1].getHand().isEmpty()) {
             throw new IllegalStateException("Both players need cards to play a round");
@@ -65,7 +65,14 @@ public class WarGame {
         pile.add(players[0].getHand().takeCard(0));
         pile.add(players[1].getHand().takeCard(0));
 
-        int result = compareCards(pile.get(0), pile.get(1));
+        return resolvePile(pile);
+    }
+
+
+    // Compare the last card played by each player: the winner takes the pile, or the tie rule applies
+    // Same return values as playRound()
+    private int resolvePile(ArrayList<Card> pile) throws OutOfCardsException {
+        int result = compareCards(pile.get(pile.size() - 2), pile.get(pile.size() - 1));
 
         if (result > 0) {
             giveCards(players[0], pile);
@@ -76,12 +83,53 @@ public class WarGame {
         }
 
         else {
-            players[0].getHand().addCard(pile.get(0));
-            players[1].getHand().addCard(pile.get(1));
+            return tie(pile);
         }
 
         return result;
     }
+
+
+    private int tie(ArrayList<Card> pile) throws OutOfCardsException {
+        Hand hand0 = players[0].getHand();
+        Hand hand1 = players[1].getHand();
+
+        // Nobody can continue: each player takes their own cards back
+        if (hand0.size() < 2 && hand1.size() < 2) {
+            for (int i = 0; i < pile.size(); i++) {
+                players[i%2].getHand().addCard(pile.get(i));
+            }
+            return 0;
+        }
+
+        // Only one player can continue: they win everything
+        if (hand0.size() < 2) {
+            addRemainingCards(hand0, pile);
+            giveCards(players[1], pile);
+            return -1;
+        }
+
+        if (hand1.size() < 2) {
+            addRemainingCards(hand1, pile);
+            giveCards(players[0], pile);
+            return 1;
+        }
+
+        pile.add(players[0].getHand().takeCard(0));
+        pile.add(players[1].getHand().takeCard(0));
+        pile.add(players[0].getHand().takeCard(0));
+        pile.add(players[1].getHand().takeCard(0));
+
+        return resolvePile(pile);
+    }
+
+
+    private void addRemainingCards(Hand hand, ArrayList<Card> pile) throws OutOfCardsException {
+        while (!hand.isEmpty()) {
+            pile.add(hand.takeCard(0));
+        }
+    }
+
 
     private void giveCards(Player player, ArrayList<Card> pile) {
         Collections.shuffle(pile);
