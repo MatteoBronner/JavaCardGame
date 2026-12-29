@@ -35,3 +35,8 @@ To choose how many times the deck is shuffled (10 by default), add a number:
 ```
 java -cp bin cardgame.controller.Test 3
 ```
+
+## Authors
+
+- **Matteo Bronner** ([@MatteoBronner](https://github.com/MatteoBronner)): main author
+- **Claude Code**: co-author, used to correct mistakes and help with more complicated concepts
