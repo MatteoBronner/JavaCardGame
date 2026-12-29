@@ -2,6 +2,7 @@ package cardgame.controller;
 import cardgame.exception.OutOfCardsException;
 import cardgame.model.Deck;
 import cardgame.model.Hand;
+import cardgame.model.Player;
 
 public class Test {
     public static void main(String[] args) {
@@ -53,5 +54,15 @@ public class Test {
         }
 
         System.out.println(hand);
+
+        Player p1 = new Player("bob", hand);
+        try{
+            p1.getHand().takeCard(0);
+        } catch(OutOfCardsException e) {
+            System.out.println(e);
+        }
+
+        System.out.println(p1);
+        System.out.println(p1.playerAndHand());
     }
 }
