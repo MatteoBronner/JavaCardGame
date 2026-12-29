@@ -6,9 +6,10 @@ The goal is to model the common elements and actions of card games, then add the
 
 ## Current state
 
-- A 52-card deck that can be shuffled, drawn from and printed
+- A deck of 52 cards (default) or 32 cards (7 to ace), that can be shuffled, drawn from, printed and refilled once empty
+- Custom decks of any size, which start empty and are filled card by card
 - A hand that can hold any number of cards
-- A small test program that shuffles a deck and draws every card
+- A small test program that shuffles and draws a full 52-card deck, then draws a hand of 5 cards from a 32-card deck
 
 There is no playable game yet.
 
@@ -30,7 +31,7 @@ javac -d bin src/cardgame/controller/*.java src/cardgame/exception/*.java src/ca
 java -cp bin cardgame.controller.Test
 ```
 
-To choose how many times the deck is shuffled (10 by default), add a number:
+To choose how many times the 52-card deck is shuffled (10 by default), add a number:
 
 ```
 java -cp bin cardgame.controller.Test 3
