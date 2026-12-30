@@ -6,12 +6,13 @@ import cardgame.exception.OutOfCardsException;
 
 public class WarGame {
     private final Player[] players = new Player[2];
-    private boolean isEnded;
+
+    private static final int MAX_ROUNDS = 1000;
+    private int roundsPlayed = 0;
 
     public WarGame(Player p1, Player p2) {
         this.players[0] = p1;
         this.players[1] = p2;
-        this.isEnded = false;
     }
 
     public Player[] getPlayers() {
@@ -43,6 +44,8 @@ public class WarGame {
             throw new IllegalArgumentException("Cards per player must be between 1 and 26: " + cardsPerPlayer);
         }
 
+        this.roundsPlayed = 0;
+
         Deck deck = new Deck();
         deck.shuffle();
 
@@ -60,6 +63,7 @@ public class WarGame {
             throw new IllegalStateException("Both players need cards to play a round");
         }
 
+        this.roundsPlayed++;
         ArrayList<Card> pile = new ArrayList<>();
 
         pile.add(players[0].getHand().takeCard(0));
@@ -137,5 +141,36 @@ public class WarGame {
         for (Card card: pile) {
             player.getHand().addCard(card);
         }
+    }
+
+
+    // Check if a game is over or won
+    public boolean isOver() {
+        Hand p1Hand = players[0].getHand();
+        Hand p2Hand = players[1].getHand();
+
+        return p1Hand.isEmpty() || p2Hand.isEmpty() || roundsPlayed >= MAX_ROUNDS;
+    }
+
+
+    // Return the winner or null for a tie
+    public Player getWinner() {
+        if (!isOver()) {
+            throw new IllegalStateException("The game is not over yet!");
+        }
+
+        Player winner = null;
+        Hand p1Hand = players[0].getHand();
+        Hand p2Hand = players[1].getHand();
+
+        if (p1Hand.size() > p2Hand.size()) {
+            winner = players[0];
+        }
+
+        if (p1Hand.size() < p2Hand.size()) {
+            winner = players[1];
+        }
+
+        return winner;
     }
 }

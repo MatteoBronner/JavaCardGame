@@ -78,12 +78,13 @@ public class Test {
             game.deal(5);
             System.out.println(players[0].playerAndHand() + "\n" + players[1].playerAndHand() + "\n");
 
-            for (int i = 5; i > 0; i--) {
+            while(!game.isOver()) {
                 game.playRound();
-                System.out.println(players[0].playerAndHand() + "\n" + players[1].playerAndHand() + "\n");
             }
         } catch (OutOfCardsException e) {
             System.out.println(e);
         }
+
+        System.out.println(game.getWinner());
     }
 }
