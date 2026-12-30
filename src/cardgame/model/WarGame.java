@@ -16,9 +16,11 @@ public class WarGame {
         this.players[1] = p2;
     }
 
-    public Player[] getPlayers() {
-        return this.players.clone();
-    }
+
+    // Getters
+    public Player[] getPlayers() {return this.players.clone();}
+    public int getRoundsPlayed() {return this.roundsPlayed;}
+
 
     // Only ACE have a different strength from its number
     private int getStrength(Card card) {
