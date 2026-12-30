@@ -1,6 +1,7 @@
 package cardgame.model;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 import cardgame.exception.OutOfCardsException;
 
@@ -58,7 +59,7 @@ public class WarGame {
 
 
     // Play one round: positive -> players[0] wins | negative -> players[1] wins | 0 -> draw (neither can continue a tie)
-    public int playRound() throws OutOfCardsException {
+    public RoundResult playRound() throws OutOfCardsException {
         if (players[0].getHand().isEmpty() || players[1].getHand().isEmpty()) {
             throw new IllegalStateException("Both players need cards to play a round");
         }
@@ -69,7 +70,18 @@ public class WarGame {
         pile.add(players[0].getHand().takeCard(0));
         pile.add(players[1].getHand().takeCard(0));
 
-        return resolvePile(pile);
+        int result = resolvePile(pile);
+        Player winner = null;
+
+        if (result > 0) {
+            winner = players[0];
+        }
+
+        else if (result < 0) {
+            winner = players[1];
+        }
+
+        return new RoundResult(List.copyOf(pile), winner);
     }
 
 
@@ -136,9 +148,10 @@ public class WarGame {
 
 
     private void giveCards(Player player, ArrayList<Card> pile) {
-        Collections.shuffle(pile);
+        ArrayList<Card> shuffled = new ArrayList<>(pile);
+        Collections.shuffle(shuffled);
 
-        for (Card card: pile) {
+        for (Card card: shuffled) {
             player.getHand().addCard(card);
         }
     }

@@ -3,6 +3,7 @@ import cardgame.exception.OutOfCardsException;
 import cardgame.model.Deck;
 import cardgame.model.Hand;
 import cardgame.model.Player;
+import cardgame.model.RoundResult;
 import cardgame.model.WarGame;
 
 public class Test {
@@ -79,7 +80,8 @@ public class Test {
             System.out.println(players[0].playerAndHand() + "\n" + players[1].playerAndHand() + "\n");
 
             while(!game.isOver()) {
-                game.playRound();
+                RoundResult result = game.playRound();
+                System.out.println(result.cardsPlayed() + " -> " + result.winner());
             }
         } catch (OutOfCardsException e) {
             System.out.println(e);
